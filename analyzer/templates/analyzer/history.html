@@ -1,0 +1,37 @@
+{% extends "analyzer/base.html" %}
+
+{% block title %}History{% endblock %}
+
+{% block content %}
+<div class="history-container">
+    <!-- Header -->
+    <div class="history-header fade-in">
+        <h1>Analysis <span class="gradient-text">History</span></h1>
+        {% if history %}
+        <button class="btn btn-danger" onclick="clearHistory()">🗑️ Clear History</button>
+        {% endif %}
+    </div>
+
+    {% if history %}
+    <div class="history-list">
+        {% for item in history %}
+        <div class="history-item fade-in" style="animation-delay: {{ forloop.counter0 }}00ms;">
+            <div class="history-sentiment {{ item.label }}">
+                {% if item.label == 'positive' %}😊{% elif item.label == 'negative' %}😔{% else %}😐{% endif %}
+            </div>
+            <div class="history-text">{{ item.text }}</div>
+            <div class="history-confidence">{{ item.confidence|floatformat:0 }}%</div>
+            <div class="history-time">{{ item.timestamp }}</div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="history-empty glass-card fade-in">
+        <div class="history-empty-icon">📭</div>
+        <h3 style="margin-bottom: 8px;">No analyses yet</h3>
+        <p style="color: var(--text-muted); margin-bottom: 24px;">Start analyzing text to see your history here.</p>
+        <a href="{% url 'analyzer:analyze' %}" class="btn btn-primary">🔍 Analyze Now</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

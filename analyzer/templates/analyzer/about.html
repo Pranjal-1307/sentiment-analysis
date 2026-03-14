@@ -1,0 +1,152 @@
+{% extends "analyzer/base.html" %}
+
+{% block title %}About{% endblock %}
+
+{% block content %}
+<div class="about-container">
+    <!-- Header -->
+    <div class="about-header fade-in">
+        <h1>About <span class="gradient-text">SentimentAI</span></h1>
+        <p>Understanding the technology behind our sentiment analysis engine</p>
+    </div>
+
+    <!-- Project Overview -->
+    <div class="glass-card about-section fade-in fade-in-delay-1">
+        <h2>🎓 Project Overview</h2>
+        <p>
+            This project is developed as part of the <strong>MCA Advanced Machine Learning</strong> course.
+            It demonstrates the practical application of <strong>Word2Vec word embeddings</strong> combined
+            with <strong>Logistic Regression</strong> for sentiment classification of natural language text.
+        </p>
+        <br>
+        <p>
+            The system can classify text into three sentiment categories:
+            <strong style="color: var(--positive);">Positive</strong>,
+            <strong style="color: var(--negative);">Negative</strong>, and
+            <strong style="color: var(--neutral);">Neutral</strong> — with confidence scores for each prediction.
+        </p>
+    </div>
+
+    <!-- Pipeline -->
+    <div class="about-section fade-in fade-in-delay-2">
+        <div class="glass-card" style="padding: 36px;">
+            <h2 style="margin-bottom: 24px;">⚙️ Processing Pipeline</h2>
+            <div class="pipeline-steps">
+                <div class="glass-card pipeline-step">
+                    <div class="pipeline-number">1</div>
+                    <h4>Input Text</h4>
+                    <p>Raw text from user input — reviews, tweets, comments</p>
+                </div>
+                <div class="glass-card pipeline-step">
+                    <div class="pipeline-number">2</div>
+                    <h4>Preprocessing</h4>
+                    <p>Lowercasing, cleaning, tokenization, noise removal</p>
+                </div>
+                <div class="glass-card pipeline-step">
+                    <div class="pipeline-number">3</div>
+                    <h4>Word2Vec</h4>
+                    <p>Convert tokens to 100-dim vectors using Skip-gram model</p>
+                </div>
+                <div class="glass-card pipeline-step">
+                    <div class="pipeline-number">4</div>
+                    <h4>Classification</h4>
+                    <p>Logistic Regression predicts sentiment with confidence</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Word2Vec -->
+    <div class="glass-card about-section fade-in fade-in-delay-3">
+        <h2>🧬 What is Word2Vec?</h2>
+        <p>
+            <strong>Word2Vec</strong> is a neural network-based technique developed by Tomas Mikolov at Google
+            for learning word embeddings from large text corpora. It transforms words into dense, fixed-size
+            numerical vectors where semantically similar words are placed close together in the vector space.
+        </p>
+        <br>
+        <p>Key concepts:</p>
+        <ul>
+            <li><strong>Skip-gram Architecture:</strong> Predicts surrounding context words from a target word. Our
+                model uses this approach for better performance on smaller datasets.</li>
+            <li><strong>100-Dimensional Vectors:</strong> Each word is represented as a 100-dimensional vector,
+                capturing semantic and syntactic relationships.</li>
+            <li><strong>Distributional Hypothesis:</strong> Words that appear in similar contexts tend to have similar
+                meanings — "king" and "queen" will have similar vectors.</li>
+            <li><strong>Sentence Vectors:</strong> We average all word vectors in a sentence to create a fixed-size
+                sentence-level feature vector for classification.</li>
+        </ul>
+    </div>
+
+    <!-- Logistic Regression -->
+    <div class="glass-card about-section fade-in">
+        <h2>📐 Logistic Regression Classifier</h2>
+        <p>
+            After converting text into Word2Vec feature vectors, we use <strong>Multinomial Logistic Regression</strong>
+            as the classification algorithm. It's a well-established, interpretable model ideal for multi-class
+            text classification tasks.
+        </p>
+        <br>
+        <p>Why Logistic Regression?</p>
+        <ul>
+            <li><strong>Interpretability:</strong> Provides clear probability distributions across sentiment classes.
+            </li>
+            <li><strong>Efficiency:</strong> Fast training and inference, suitable for real-time web applications.</li>
+            <li><strong>Calibrated Probabilities:</strong> Outputs well-calibrated confidence scores for each class.
+            </li>
+            <li><strong>Regularization:</strong> Built-in L2 regularization prevents overfitting on smaller datasets.
+            </li>
+        </ul>
+    </div>
+
+    <!-- Tech Stack -->
+    <div class="glass-card about-section fade-in">
+        <h2>🛠️ Technology Stack</h2>
+        <ul>
+            <li><strong>Django 4.2:</strong> Python web framework for the backend server and templating.</li>
+            <li><strong>Gensim:</strong> Library for training the Word2Vec model with Skip-gram architecture.</li>
+            <li><strong>scikit-learn:</strong> Machine learning library providing the Logistic Regression classifier.
+            </li>
+            <li><strong>NumPy &amp; Pandas:</strong> Data manipulation and numerical computations.</li>
+            <li><strong>Chart.js:</strong> Interactive and beautiful charts on the dashboard.</li>
+            <li><strong>Vanilla CSS &amp; JS:</strong> Custom-designed glassmorphism UI with smooth animations.</li>
+        </ul>
+    </div>
+
+    <!-- Dataset -->
+    <div class="glass-card about-section fade-in">
+        <h2>📁 Multi-Source Dataset</h2>
+        <p>
+            Our model is trained on a <strong>combined dataset of ~700 labeled text samples</strong> from
+            four diverse sources, balanced across three sentiment classes:
+        </p>
+        <br>
+        <ul>
+            <li><strong>📝 General (~175 samples):</strong> Product reviews, service experiences, everyday observations
+            </li>
+            <li><strong>🎬 TMDB Movie Reviews (~175 samples):</strong> Film reviews spanning action, drama, comedy,
+                horror, sci-fi, and more</li>
+            <li><strong>🐦 Twitter Sentiment (~175 samples):</strong> Tweet-style short texts covering tech, food,
+                travel, sports, daily life</li>
+            <li><strong>📦 Amazon Reviews (~175 samples):</strong> Product reviews across electronics, home goods,
+                kitchen, clothing</li>
+        </ul>
+        <br>
+        <p>
+            Using multi-source data helps the Word2Vec model build a richer vocabulary and capture
+            domain-specific language patterns, resulting in better generalization across different text types.
+        </p>
+        <br>
+        <p style="color: var(--text-muted); font-size: 0.88rem;">
+            All datasets are stored as CSV files and loaded at server startup for model training.
+        </p>
+    </div>
+
+    <!-- CTA -->
+    <div style="text-align: center; padding: 40px 0;">
+        <a href="{% url 'analyzer:analyze' %}" class="btn btn-primary">
+            🔍 Try Sentiment Analysis
+        </a>
+    </div>
+</div>
+{% endblock %}

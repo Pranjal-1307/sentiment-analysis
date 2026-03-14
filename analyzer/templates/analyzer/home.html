@@ -1,0 +1,109 @@
+{% extends "analyzer/base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Advanced Machine Learning Project
+    </div>
+
+    <h1>
+        Understand Emotions with<br>
+        <span class="gradient-text">Word2Vec Sentiment Analysis</span>
+    </h1>
+
+    <p class="hero-subtitle">
+        Powered by Word2Vec embeddings and Logistic Regression, trained on multi-source data from TMDB, Twitter &amp;
+        Amazon.
+        Our AI analyzes the emotional tone of any text — positive, negative, or neutral — with remarkable accuracy.
+    </p>
+
+    <div class="hero-actions">
+        <a href="{% url 'analyzer:analyze' %}" class="btn btn-primary">
+            🔍 <span>Start Analyzing</span>
+        </a>
+        <a href="{% url 'analyzer:about' %}" class="btn btn-secondary">
+            📚 <span>Learn How It Works</span>
+        </a>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="section">
+    <div class="container">
+        <div class="section-title">
+            <h2>How It <span class="gradient-text">Works</span></h2>
+        </div>
+        <p class="section-subtitle">
+            Our pipeline combines cutting-edge NLP techniques to understand the sentiment behind your text.
+        </p>
+
+        <div class="features-grid">
+            <div class="glass-card feature-card animate-on-scroll">
+                <div class="feature-icon">📝</div>
+                <h3>Text Preprocessing</h3>
+                <p>Your text is cleaned, tokenized, and normalized. We remove noise, handle special characters, and
+                    prepare the data for the Word2Vec model.</p>
+            </div>
+
+            <div class="glass-card feature-card animate-on-scroll">
+                <div class="feature-icon">🧬</div>
+                <h3>Word2Vec Embeddings</h3>
+                <p>Each word is converted into a dense vector using Skip-gram Word2Vec. Words with similar meanings get
+                    similar vectors, capturing semantic relationships.</p>
+            </div>
+
+            <div class="glass-card feature-card animate-on-scroll">
+                <div class="feature-icon">🎯</div>
+                <h3>Sentiment Classification</h3>
+                <p>Averaged word vectors feed into a Logistic Regression classifier trained on our curated dataset. It
+                    predicts positive, negative, or neutral sentiment with confidence scores.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="section" style="padding-top: 0;">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="glass-card stat-card animate-on-scroll">
+                <div class="stat-value accent" data-counter="700">0</div>
+                <div class="stat-label">Training Samples</div>
+            </div>
+            <div class="glass-card stat-card animate-on-scroll">
+                <div class="stat-value positive" data-counter="100">0</div>
+                <div class="stat-label">Vector Dimensions</div>
+            </div>
+            <div class="glass-card stat-card animate-on-scroll">
+                <div class="stat-value neutral" data-counter="4">0</div>
+                <div class="stat-label">Dataset Sources</div>
+            </div>
+            <div class="glass-card stat-card animate-on-scroll">
+                <div class="stat-value negative" data-counter="50">0</div>
+                <div class="stat-label">Training Epochs</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section" style="padding-top: 0;">
+    <div class="container" style="text-align: center;">
+        <div class="glass-card" style="max-width: 700px; margin: 0 auto; padding: 48px;">
+            <h2 style="font-family: var(--font-heading); font-size: 1.8rem; font-weight: 800; margin-bottom: 12px;">
+                Ready to <span class="gradient-text">Analyze Sentiment</span>?
+            </h2>
+            <p style="color: var(--text-secondary); margin-bottom: 28px;">
+                Type any sentence, review, or social media post and discover its emotional tone instantly.
+            </p>
+            <a href="{% url 'analyzer:analyze' %}" class="btn btn-primary">
+                🚀 <span>Get Started Now</span>
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

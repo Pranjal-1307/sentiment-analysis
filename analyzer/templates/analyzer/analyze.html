@@ -1,0 +1,100 @@
+{% extends "analyzer/base.html" %}
+
+{% block title %}Analyze{% endblock %}
+
+{% block content %}
+<div class="analyze-container">
+    <!-- Header -->
+    <div class="analyze-header fade-in">
+        <h1>Analyze <span class="gradient-text">Sentiment</span></h1>
+        <p>Enter any text below and let our Word2Vec AI determine its emotional tone.</p>
+    </div>
+
+    <!-- Input Form -->
+    <form id="analyze-form" class="fade-in fade-in-delay-1">
+        <div class="input-section">
+            <div class="textarea-wrapper">
+                <textarea id="text-input" class="text-input"
+                    placeholder="Type or paste your text here... e.g. 'This product is absolutely amazing and I love it!'"
+                    rows="6" required></textarea>
+                <span id="char-count" class="char-count">0 chars</span>
+            </div>
+        </div>
+
+        <div class="analyze-actions">
+            <button type="submit" id="analyze-btn" class="btn btn-primary btn-analyze">
+                <span class="btn-text">🔍 Analyze Sentiment</span>
+                <span class="spinner"></span>
+            </button>
+        </div>
+    </form>
+
+    <!-- Sample Texts -->
+    <div class="sample-section fade-in fade-in-delay-2">
+        <h3>Try a sample</h3>
+        <div class="sample-chips">
+            <button class="sample-chip" data-text="This product is absolutely amazing and I love it so much!">😊
+                Positive Review</button>
+            <button class="sample-chip" data-text="Terrible experience, would never recommend this to anyone ever.">😔
+                Negative Review</button>
+            <button class="sample-chip" data-text="The movie was okay, nothing special about it overall.">😐 Neutral
+                Opinion</button>
+            <button class="sample-chip"
+                data-text="This film is a masterpiece of modern cinema, absolutely breathtaking.">🎬
+                Movie Review</button>
+            <button class="sample-chip"
+                data-text="just got the new phone and it is absolutely incredible love it so much">🐦
+                Tweet</button>
+            <button class="sample-chip"
+                data-text="Best headphones I have ever owned, crystal clear sound and amazing bass response.">📦
+                Amazon Review</button>
+            <button class="sample-chip"
+                data-text="Waste of money, completely disappointed with the quality of this product.">👎 Bad
+                Feedback</button>
+            <button class="sample-chip" data-text="It works fine, does what it is supposed to do nothing more.">🔄
+                Standard Review</button>
+        </div>
+    </div>
+
+    <!-- Result Section -->
+    <div id="result-section" class="result-section">
+        <div class="result-main">
+            <!-- Sentiment Badge -->
+            <div id="sentiment-badge" class="sentiment-badge glass-card">
+                <div id="sentiment-emoji" class="sentiment-emoji">🤔</div>
+                <div id="sentiment-label" class="sentiment-label">Analyzing...</div>
+            </div>
+
+            <!-- Confidence Ring -->
+            <div class="glass-card"
+                style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:40px;">
+                <div class="confidence-ring">
+                    <svg viewBox="0 0 160 160">
+                        <circle class="ring-bg" cx="80" cy="80" r="68"></circle>
+                        <circle id="confidence-circle" class="ring-fill positive" cx="80" cy="80" r="68"
+                            style="stroke-dasharray: 427; stroke-dashoffset: 427;"></circle>
+                    </svg>
+                    <div class="confidence-value">
+                        <span id="confidence-number" class="confidence-number">0%</span>
+                        <span class="confidence-text">Confidence</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Probability Bars -->
+        <div class="glass-card" style="margin-bottom: 24px;">
+            <h3 style="font-family: var(--font-heading); font-weight: 700; margin-bottom: 20px;">📊 Probability
+                Distribution</h3>
+            <div id="prob-bars" class="prob-bars"></div>
+        </div>
+
+        <!-- Tokens -->
+        <div class="glass-card tokens-section">
+            <h3>🔤 Processed Tokens <span style="font-weight:400; color:var(--text-muted); font-size:0.8rem;">(purple =
+                    in Word2Vec vocabulary)</span></h3>
+            <div id="token-chips" class="token-chips"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}

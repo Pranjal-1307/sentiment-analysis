@@ -1,0 +1,69 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sentiment Analysis using Word2Vec - Advanced ML Project. Analyze text sentiment with machine learning.">
+    <title>{% block title %}SentimentAI{% endblock %} | Word2Vec Analyzer</title>
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'analyzer/css/styles.css' %}">
+
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<!-- Background Effects -->
+<div class="bg-mesh"></div>
+<div class="floating-orb"></div>
+<div class="floating-orb"></div>
+<div class="floating-orb"></div>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+    <a href="{% url 'analyzer:home' %}" class="nav-brand">
+        <div class="nav-brand-icon">🧠</div>
+        <span>SentimentAI</span>
+    </a>
+
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links" id="nav-links">
+        <li><a href="{% url 'analyzer:home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a></li>
+        <li><a href="{% url 'analyzer:analyze' %}" class="{% if request.resolver_match.url_name == 'analyze' %}active{% endif %}">Analyze</a></li>
+        <li><a href="{% url 'analyzer:dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">Dashboard</a></li>
+        <li><a href="{% url 'analyzer:history' %}" class="{% if request.resolver_match.url_name == 'history' %}active{% endif %}">History</a></li>
+        <li><a href="{% url 'analyzer:about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">About</a></li>
+        <li><a href="{% url 'analyzer:analyze' %}" class="nav-cta">🔍 Try Now</a></li>
+    </ul>
+</nav>
+
+<!-- Main Content -->
+<main class="main-content">
+    {% block content %}{% endblock %}
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <p>© 2025 SentimentAI — Advanced ML Project | Built with Word2Vec &amp; Django</p>
+        <p style="margin-top:4px;">MCA Semester Project — Sentiment Analysis using Word2Vec</p>
+    </div>
+</footer>
+
+<!-- Custom JS -->
+<script src="{% static 'analyzer/js/main.js' %}"></script>
+{% block extra_scripts %}{% endblock %}
+
+</body>
+</html>
